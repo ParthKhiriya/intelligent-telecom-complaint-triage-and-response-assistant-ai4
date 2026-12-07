@@ -1,0 +1,45 @@
+// Owner: M2 (Data & Console). One place that talks to the backend. Pages never call fetch() directly.
+import { MOCK_CASES } from "./mock";
+import type { ApiErrorBody, CaseSummary, LoginResult, NewComplaint } from "./types";
+
+const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
+const BASE = "/api/v1";
+const TOKEN_KEY = "triage_token";
+
+export class ApiError extends Error {
+  constructor(public status: number, public body: ApiErrorBody["error"]) {
+    super(body.message);
+  }
+}
+
+export const getToken = () => localStorage.getItem(TOKEN_KEY);
+export const setToken = (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY));
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const token = getToken();
+  const res = await fetch(BASE + path, {
+    ...init,
+    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...init.headers },
+  });
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as ApiErrorBody | null;
+    throw new ApiError(res.status, body?.error ?? { code: "UNKNOWN", message: res.statusText, details: [] });
+  }
+  return res.json() as Promise<T>;
+}
+
+export async function login(email: string, password: string): Promise<LoginResult> {
+  if (USE_MOCK) return { access_token: "mock-token", role: "agent" };
+  return request<LoginResult>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+}
+
+export async function listCases(): Promise<CaseSummary[]> {
+  if (USE_MOCK) return MOCK_CASES;
+  const page = await request<{ items: CaseSummary[] }>("/complaints");
+  return page.items;
+}
+
+export async function createComplaint(data: NewComplaint): Promise<{ id: string }> {
+  if (USE_MOCK) return { id: "c-new" };
+  return request<{ id: string }>("/complaints", { method: "POST", body: JSON.stringify(data) });
+}

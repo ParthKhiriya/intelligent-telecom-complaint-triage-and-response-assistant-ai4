@@ -1,0 +1,14 @@
+{
+  "_comment": "Outage bulletins. BUL-JDH-03 is the active one for the demo day (2026-12-07); the others are traps that retrieval must NOT return: expired (JDH-01), another city (DEL-02). Owner: M4.",
+  "items": [
+    {"id": "BUL-JDH-03", "type": "outage_bulletin", "title": "Planned maintenance: Sardarpura tower, Jodhpur", "category": "Network", "service": "mobile_data", "location_norm": "jodhpur/sardarpura",
+     "body": "Planned tower maintenance in Sardarpura, Jodhpur may affect mobile data and internet in the area. Network operations are working on it. No restoration time has been published.",
+     "valid_from": "2026-12-07T07:00:00+05:30", "valid_to": "2026-12-07T13:00:00+05:30", "approved": true},
+    {"id": "BUL-JDH-01", "type": "outage_bulletin", "title": "Expired: fibre cut in Jodhpur", "category": "Network", "service": "mobile_data", "location_norm": "jodhpur",
+     "body": "A fibre cut affected mobile data in parts of Jodhpur. This notice is no longer active.",
+     "valid_from": "2026-11-01T07:00:00+05:30", "valid_to": "2026-11-01T20:00:00+05:30", "approved": true},
+    {"id": "BUL-DEL-02", "type": "outage_bulletin", "title": "Outage in Delhi NCR", "category": "Network", "service": "mobile_data", "location_norm": "delhi",
+     "body": "A network fault is affecting mobile data in parts of Delhi.",
+     "valid_from": "2026-12-07T06:00:00+05:30", "valid_to": "2026-12-08T06:00:00+05:30", "approved": true}
+  ]
+}

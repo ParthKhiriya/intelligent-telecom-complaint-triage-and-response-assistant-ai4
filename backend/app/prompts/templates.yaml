@@ -1,2 +1,35 @@
 # Owner: M4 (Safety)
-# Step 1c: one safe, empathetic reply template per ActionCode. See app/llm/template_provider.py for the contract.
+# One safe, empathetic reply per action code. Placeholders: {category} {evidence_title} {bulletin_title}.
+# RULES for editing: never promise refunds, credits, deadlines or fixes; never say an outage is confirmed unless the
+# action is INFORM_KNOWN_OUTAGE; never add numbers (the guardrail rejects numbers that are not in the complaint or evidence).
+ASK_CLARIFICATION: >-
+  Dear customer, thank you for reaching out and we are sorry for the trouble. To help you properly we need a little more
+  detail. Could you tell us which service is affected (for example mobile data, calls or a recharge), when the problem
+  started, and the area where you are facing it? Once we have this, we will look into it.
+ROUTE_TO_AGENT: >-
+  Dear customer, thank you for contacting us and we are sorry for the inconvenience. We have noted your {category}
+  concern and one of our support executives will review it personally and get back to you.
+MERGE_WITH_EXISTING: >-
+  Dear customer, thank you for writing to us again. We can see that your concern has already been noted with us and
+  our team is looking into it. We are sorry for the inconvenience and will keep you informed through the same case.
+INFORM_KNOWN_OUTAGE: >-
+  Dear customer, we are sorry for the trouble. Our records show a service notice that matches your area: "{bulletin_title}".
+  This is the likely reason for the problem you are facing, and there is nothing you need to do on your side. Thank you
+  for your patience.
+ESCALATE_SUSPECTED_OUTAGE: >-
+  Dear customer, we are sorry that your service is not working properly. We have received similar reports from your area
+  and have passed them to our network team to look into. We will keep you informed of what we find.
+GUIDE_TROUBLESHOOTING: >-
+  Dear customer, we are sorry that your service is giving you trouble. Based on our help guide "{evidence_title}", please
+  try switching airplane mode on and off, checking that mobile data is enabled, and restarting your phone. If the
+  problem continues, please reply and our team will look into it further.
+VERIFY_RECHARGE_TRANSACTION: >-
+  Dear customer, thank you for letting us know and we are sorry for the trouble with your recharge. Our team will verify
+  the transaction against the payment record, following our guide "{evidence_title}", and update you after the check.
+EXPLAIN_OR_ESCALATE_BILLING: >-
+  Dear customer, thank you for raising this and we are sorry for the confusion about your bill. Our team will review
+  the charges you mention, following our guide "{evidence_title}", and explain them to you or pass them to our billing
+  team to look into.
+GUIDE_ACTIVATION_STEPS: >-
+  Dear customer, thank you for your patience and we are sorry that your service is not active yet. Our team will check
+  the status of your request, following our guide "{evidence_title}", and let you know what is still needed, if anything.

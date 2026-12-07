@@ -1,0 +1,14 @@
+{
+  "_comment": "Resolved past complaints (synthetic, already masked) usable as supporting evidence. Owner: M4.",
+  "items": [
+    {"id": "RES-RCH-01", "type": "resolved_complaint", "title": "Resolved: recharge debited, plan activated after verification", "category": "Recharge", "service": "prepaid", "location_norm": null,
+     "body": "Customer recharged by UPI, the amount was debited but the plan did not activate. The transaction was found pending at the payment partner and the plan was activated after verification.",
+     "valid_from": null, "valid_to": null, "approved": true},
+    {"id": "RES-NET-01", "type": "resolved_complaint", "title": "Resolved: no data due to wrong APN setting", "category": "Network", "service": "mobile_data", "location_norm": null,
+     "body": "Customer had no mobile data after changing phones. The access point name setting was missing; after it was corrected and the phone restarted, data worked again.",
+     "valid_from": null, "valid_to": null, "approved": true},
+    {"id": "RES-ACT-01", "type": "resolved_complaint", "title": "Resolved: SIM activated after KYC re-submission", "category": "Activation", "service": null, "location_norm": null,
+     "body": "A new SIM stayed inactive because the KYC photo was unreadable. The customer re-submitted the document and the SIM became active after verification.",
+     "valid_from": null, "valid_to": null, "approved": true}
+  ]
+}

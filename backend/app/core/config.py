@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     # ---- server ----
     api_host: str = "127.0.0.1"
     api_port: int = 8000
+    log_level: str = "INFO"
     cors_origins: str = "http://localhost:5173"  # comma separated
 
     # ---- storage ----

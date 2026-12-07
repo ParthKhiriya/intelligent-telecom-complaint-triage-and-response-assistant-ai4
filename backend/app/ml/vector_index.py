@@ -29,7 +29,22 @@ class InMemoryVectorIndex:
         self._matrix: np.ndarray | None = None
 
     def add(self, ids: Sequence[str], vectors: np.ndarray) -> None:
-        raise NotImplementedError("M3: implement InMemoryVectorIndex.add")
+        vectors = np.atleast_2d(np.asarray(vectors, dtype=np.float32))
+        if len(ids) != len(vectors):
+            raise ValueError("ids and vectors must have the same length")
+        self._ids.extend(ids)
+        self._matrix = vectors if self._matrix is None else np.vstack([self._matrix, vectors])
 
     def search(self, vector: Sequence[float], k: int, allowed_ids: set[str] | None = None) -> list[tuple[str, float]]:
-        raise NotImplementedError("M3: implement InMemoryVectorIndex.search")
+        if self._matrix is None or k <= 0:
+            return []
+        # One matrix-vector product scores every stored vector; vectors are unit length so dot product == cosine.
+        scores = self._matrix @ np.asarray(vector, dtype=np.float32)
+        order = np.argsort(-scores, kind="stable")
+        out: list[tuple[str, float]] = []
+        for pos in order:
+            if allowed_ids is None or self._ids[pos] in allowed_ids:
+                out.append((self._ids[pos], float(scores[pos])))
+                if len(out) == k:
+                    break
+        return out

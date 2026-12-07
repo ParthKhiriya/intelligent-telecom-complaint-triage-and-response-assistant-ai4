@@ -6,8 +6,8 @@ possible network incidents, retrieves approved knowledge as evidence, recommends
 rule table, and drafts a reply that passes a safety guardrail. **A human agent always makes the final
 decision**; every step is audited and measured.
 
-> Status: Step 0 complete (contracts, test kit, sample data, ownership tooling). The pipeline itself is
-> built in Steps 1 to 6; until then many tests show `SKIPPED (not implemented yet)`, which is intended.
+> Status: Steps 0 and 1 complete (contracts, test kit, app skeleton, storage, masking, classifier, retrieval,
+> console shell). Wiring into one pipeline is Step 2; until then many tests show `SKIPPED (not implemented yet)`, which is intended.
 
 ## Architecture (modular monolith)
 
@@ -43,9 +43,28 @@ cd backend
 python -m pytest             # whole suite
 ```
 
-The API server, database scripts and React console are added in Steps 1 to 4; their run commands will be
-listed here when they exist. Configuration lives in `backend/.env.example` (copy to `.env`); every
-threshold and limit is a named setting in `backend/app/core/config.py`.
+Start the API (health check only until Step 2 wires the pipeline) and the console:
+
+```powershell
+cd backend
+.venv\Scripts\activate
+python -m scripts.generate_dataset      # 250 synthetic labelled complaints -> data/
+python -m app.ml.train_classifier       # trains and saves models/classifier.joblib
+uvicorn app.main:app --reload           # http://127.0.0.1:8000/api/v1/health
+```
+
+```powershell
+cd frontend
+npm install
+npm run dev                             # http://localhost:5173 (sample data while VITE_USE_MOCK is not false)
+```
+
+Optional PostgreSQL (default is in-memory): create databases `triage` and `triage_test`, set `STORAGE=postgres`,
+`DATABASE_URL` and the seed passwords in `backend/.env`, then run `python -m scripts.init_db` and
+`python -m scripts.seed`. To run the storage tests against Postgres:
+`$env:TEST_DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/triage_test"; python -m pytest tests/m2_data`.
+Configuration lives in `backend/.env.example` (copy to `.env`); every threshold and limit is a named setting in
+`backend/app/core/config.py`.
 
 ## How to test (per team member)
 
