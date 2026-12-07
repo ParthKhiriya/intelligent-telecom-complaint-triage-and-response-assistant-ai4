@@ -20,16 +20,16 @@ export default function Inbox() {
   return (
     <table className="w-full rounded bg-white text-left text-sm shadow">
       <thead className="border-b text-slate-500">
-        <tr><th className="p-2">Urgency</th><th>Category</th><th>Complaint</th><th>Confidence</th><th>Needs human</th></tr>
+        <tr><th className="p-2">Urgency</th><th>Category</th><th>Complaint</th><th>Needs human</th><th>Status</th></tr>
       </thead>
       <tbody>
         {cases.map((c) => (
           <tr key={c.id} className="border-b last:border-0">
             <td className="p-2"><UrgencyBadge urgency={c.urgency} /></td>
             <td>{c.category}</td>
-            <td className="max-w-md truncate">{c.text_preview}</td>
-            <td>{Math.round(c.confidence * 100)}%</td>
+            <td className="max-w-md truncate"><Link className="underline" to={`/cases/${c.id}`}>{c.snippet}</Link></td>
             <td>{c.needs_human ? "Yes" : "No"}</td>
+            <td>{c.status}</td>
           </tr>
         ))}
       </tbody>

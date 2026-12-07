@@ -55,8 +55,8 @@ class Settings(BaseSettings):
     # ---- duplicate / incident linking (FR-03) ----
     duplicate_window_hours: int = Field(default=72, ge=1)
     incident_window_hours: int = Field(default=6, ge=1)
-    semantic_dup_threshold: float = Field(default=0.85, ge=0.0, le=1.0)
-    related_threshold: float = Field(default=0.70, ge=0.0, le=1.0)
+    semantic_dup_threshold: float = Field(default=0.70, ge=0.0, le=1.0)
+    related_threshold: float = Field(default=0.45, ge=0.0, le=1.0)
     incident_min_complaints: int = Field(default=3, ge=2)
 
     # ---- retrieval (FR-04) ----

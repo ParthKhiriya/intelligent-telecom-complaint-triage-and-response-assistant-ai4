@@ -44,7 +44,6 @@ def test_ambiguous_case_falls_back_and_asks_for_clarification(services, sample_c
     assert case.classification.urgency.value == "high"
 
 
-@pytest.mark.xfail(reason="Step 4 wires DuplicateDetector and IncidentService (built in Step 3a)", strict=True)
 def test_outage_stream_links_duplicates_and_never_links_the_hard_negative(services, sample_complaints):
     cases = {cid: services.triage.triage(_dto(sample_complaints[cid])) for cid in ("D-1", "D-2", "D-3", "D-4", "D-5")}
     assert cases["D-2"].links and cases["D-2"].links[0].link_type.value == "related_incident"

@@ -8,7 +8,7 @@ from app.core.config import Settings
 def test_defaults_match_the_design():
     s = Settings(_env_file=None)
     assert (s.category_min_confidence, s.category_min_margin) == (0.60, 0.15)
-    assert (s.semantic_dup_threshold, s.related_threshold) == (0.85, 0.70)
+    assert (s.semantic_dup_threshold, s.related_threshold) == (0.70, 0.45)
     assert (s.duplicate_window_hours, s.incident_window_hours, s.incident_min_complaints) == (72, 6, 3)
     assert (s.evidence_top_k, s.evidence_min_score, s.llm_timeout_seconds) == (3, 0.35, 8.0)
     assert s.storage == "memory" and s.llm_provider == "template"

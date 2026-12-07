@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import routes_complaints, routes_health
+from app.api import routes_auth, routes_complaints, routes_decisions, routes_health, routes_metrics
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError
 from app.core.logging import request_id_var, setup_logging
@@ -76,7 +76,10 @@ def create_app(settings: Settings | None = None, services=None) -> FastAPI:
         return _error(500, "INTERNAL_ERROR", "Something went wrong.")
 
     app.include_router(routes_health.router, prefix=API_PREFIX)
+    app.include_router(routes_auth.router, prefix=API_PREFIX)
     app.include_router(routes_complaints.router, prefix=API_PREFIX)
+    app.include_router(routes_decisions.router, prefix=API_PREFIX)
+    app.include_router(routes_metrics.router, prefix=API_PREFIX)
     log.info("app created (storage=%s, llm=%s)", settings.storage, settings.llm_provider)
     return app
 

@@ -12,6 +12,7 @@ from tests.conftest import FROZEN_NOW
 from tests.fakes import make_complaint, new_id
 
 A, B, C, D = [1.0, 0.0, 0.0], [0.8, 0.6, 0.0], [0.9, 0.43589, 0.0], [0.0, 1.0, 0.0]
+X = [0.6, 0.8, 0.0]  # cosine 0.6 with A: below the semantic threshold (0.70), above the related one (0.45)
 
 
 @pytest.fixture
@@ -51,7 +52,7 @@ def test_same_customer_similar_text_is_a_semantic_duplicate(detector):
 
 def test_same_customer_below_the_threshold_is_not_linked(detector):
     old = cand(customer_ref="CUST-1", text_hash="a", embedding=A)
-    assert detector.find_links(new(customer_ref="CUST-1", text_hash="b", embedding=B), Category.NETWORK, [old]) == []  # cosine 0.8 < 0.85
+    assert detector.find_links(new(customer_ref="CUST-1", text_hash="b", embedding=X), Category.NETWORK, [old]) == []  # cosine 0.6 < 0.70
 
 
 def test_different_customers_same_place_and_problem_are_a_related_incident(detector):
@@ -84,9 +85,9 @@ def test_missing_embedding_does_not_crash_and_semantic_links_are_skipped(detecto
 
 
 def test_thresholds_come_from_settings(settings):
-    lenient = DuplicateDetector(settings.model_copy(update={"semantic_dup_threshold": 0.75}))
+    lenient = DuplicateDetector(settings.model_copy(update={"semantic_dup_threshold": 0.55}))
     old = cand(customer_ref="CUST-1", text_hash="a", embedding=A)
-    assert types(lenient.find_links(new(customer_ref="CUST-1", text_hash="b", embedding=B), Category.NETWORK, [old])) == [LinkType.SEMANTIC_DUPLICATE]
+    assert types(lenient.find_links(new(customer_ref="CUST-1", text_hash="b", embedding=X), Category.NETWORK, [old])) == [LinkType.SEMANTIC_DUPLICATE]
 
 
 # ------------------------------------------------------------------ IncidentService

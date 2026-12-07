@@ -8,10 +8,7 @@ import json
 import logging
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
-
 from app.core.config import Settings
-from app.domain.models import Candidate, ComplaintRecord, Incident, IncidentPlan, Link
 from app.knowledge.loader import item_text, load_knowledge
 from app.llm.base import LLMProvider
 from app.llm.template_provider import TemplateProvider
@@ -35,20 +32,6 @@ def build_uow_factory(settings: Settings) -> UnitOfWorkFactory:
         return make_postgres_uow_factory(settings.database_url, settings.db_pool_size)
     from app.repositories.memory.store import make_memory_uow_factory
     return make_memory_uow_factory()
-
-
-class NoLinkDetector:
-    """Step 2 placeholder: finds no duplicates. Replaced by DuplicateDetector in Step 4 (M3 builds it in Step 3a)."""
-
-    def find_links(self, new: ComplaintRecord, new_category, candidates: Sequence[Candidate]) -> list[Link]:
-        return []
-
-
-class NoIncidentPlanner:
-    """Step 2 placeholder: never creates incidents. Replaced by IncidentService in Step 4."""
-
-    def plan(self, new: ComplaintRecord, category, links: Sequence[Link], existing: Incident | None) -> IncidentPlan:
-        return IncidentPlan(action="none")
 
 
 def build_llm_provider(settings: Settings) -> LLMProvider:
@@ -94,13 +77,32 @@ class Services:
     uow_factory: UnitOfWorkFactory
     triage: TriageService
     embedder: object
+    cases: object = None
+    metrics: object = None
+    guardrail: object = None
+
+
+def _ensure_demo_agent(settings: Settings, uow_factory: UnitOfWorkFactory) -> None:
+    """With AUTH_ENABLED=false decisions are attributed to a fixed demo agent; decisions.agent_id is a foreign key, so it must exist."""
+    if settings.auth_enabled:
+        return
+    from app.api.deps import DEMO_AGENT_ID
+    from app.domain.enums import Role
+    from app.domain.models import Agent
+    with uow_factory() as uow:
+        if uow.agents.get(DEMO_AGENT_ID) is None:
+            uow.agents.add(Agent(id=DEMO_AGENT_ID, email="demo@demo.local", password_hash="!", role=Role.SUPERVISOR))
+            uow.commit()
 
 
 def build_services(settings: Settings) -> Services:
+    from app.cases.metrics import MetricsService
+    from app.cases.service import CaseService
     from app.ml.embedder import build_embedder
     from app.triage.actions import ActionRecommender
     from app.triage.drafting import ResponseDrafter
     from app.triage.guardrail import GuardrailChecker
+    from app.triage.linking import DuplicateDetector, IncidentService
     from app.triage.masking import PiiMasker
     from app.triage.policy import ConfidencePolicy
     from app.triage.retrieval import EvidenceRetriever
@@ -119,9 +121,12 @@ def build_services(settings: Settings) -> Services:
 
     triage = TriageService(
         settings=settings, uow_factory=uow_factory, masker=PiiMasker(), embedder=embedder,
-        classifier=_load_classifier(settings), link_detector=NoLinkDetector(), incident_planner=NoIncidentPlanner(),
+        classifier=_load_classifier(settings), link_detector=DuplicateDetector(settings), incident_planner=IncidentService(settings),
         retriever=EvidenceRetriever(settings, kb_items), policy=ConfidencePolicy(settings),
         recommender=ActionRecommender(settings),
         drafter=ResponseDrafter(settings, build_llm_provider(settings), TemplateProvider(), GuardrailChecker()))
     log.info("services built (storage=%s, embedder=%s, llm=%s)", settings.storage, embedder.name, settings.llm_provider)
-    return Services(settings=settings, uow_factory=uow_factory, triage=triage, embedder=embedder)
+    _ensure_demo_agent(settings, uow_factory)
+    return Services(settings=settings, uow_factory=uow_factory, triage=triage, embedder=embedder,
+                    cases=CaseService(uow_factory, settings), metrics=MetricsService(uow_factory, settings),
+                    guardrail=GuardrailChecker())

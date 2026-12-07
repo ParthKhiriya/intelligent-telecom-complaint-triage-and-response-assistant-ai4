@@ -1,8 +1,10 @@
 // Owner: M2 (Data & Console)
 import { Link, Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
 import { getToken, setToken } from "./api/client";
+import CaseDetail from "./pages/CaseDetail";
 import Inbox from "./pages/Inbox";
 import Login from "./pages/Login";
+import Metrics from "./pages/Metrics";
 import NewComplaint from "./pages/NewComplaint";
 
 function Shell() {
@@ -13,6 +15,7 @@ function Shell() {
       <nav className="mb-4 flex gap-4 border-b pb-2">
         <Link to="/" className="font-semibold">TriageAssist</Link>
         <Link to="/new">New complaint</Link>
+        <Link to="/metrics">Metrics</Link>
         <button className="ml-auto text-sm underline" onClick={() => { setToken(null); navigate("/login"); }}>Sign out</button>
       </nav>
       <Outlet />
@@ -27,6 +30,8 @@ export default function App() {
       <Route element={<Shell />}>
         <Route path="/" element={<Inbox />} />
         <Route path="/new" element={<NewComplaint />} />
+        <Route path="/cases/:id" element={<CaseDetail />} />
+        <Route path="/metrics" element={<Metrics />} />
       </Route>
     </Routes>
   );

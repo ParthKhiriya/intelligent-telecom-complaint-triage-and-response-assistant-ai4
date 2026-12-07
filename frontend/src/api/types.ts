@@ -5,10 +5,9 @@ export type Urgency = "low" | "medium" | "high";
 export interface CaseSummary {
   id: string;
   received_at: string;
-  text_preview: string;
+  snippet: string;
   category: Category;
   urgency: Urgency;
-  confidence: number;
   needs_human: boolean;
   status: "triaged" | "needs_human" | "decided";
   incident_id: string | null;
@@ -29,4 +28,25 @@ export interface LoginResult {
 
 export interface ApiErrorBody {
   error: { code: string; message: string; details: { field?: string; issue: string }[] };
+}
+
+export interface CaseView {
+  id: string; status: "triaged" | "needs_human" | "decided"; version: number; received_at: string; text_masked: string;
+  service: string; location: string | null; missing_fields: string[];
+  classification: { category: Category; confidence: number; urgency: Urgency; intent: string; urgency_reasons: string[] };
+  links: { complaint_id: string; link_type: string; similarity: number; reason: string }[];
+  incident: { id: string; status: string; complaint_count: number } | null;
+  evidence: { id: string; type: string; title: string; score: number; snippet: string }[];
+  needs_human: boolean; fallback_reasons: string[];
+  suggested_action: { code: string; text: string; evidence_ids: string[] };
+  draft: { text: string; provider: string; guardrail_passed: boolean; violations: { rule: string; match: string }[] };
+}
+
+export type DecisionAction = "approve" | "edit_approve" | "escalate" | "request_clarification" | "reject_draft";
+export interface DecisionResult { decision_id: string; action: DecisionAction; edited: boolean; edit_distance: number; triage_seconds: number; guardrail_warnings: string[] }
+
+export interface OperationalMetrics {
+  cases: number; decided: number; median_triage_seconds: number | null; manual_baseline_median_seconds: number;
+  acceptance: { approved_unchanged: number; edited: number; rejected: number };
+  fallback_rate: number; by_category: Record<string, number>;
 }

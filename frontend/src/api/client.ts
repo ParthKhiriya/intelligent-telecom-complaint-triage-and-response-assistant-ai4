@@ -1,6 +1,6 @@
 // Owner: M2 (Data & Console). One place that talks to the backend. Pages never call fetch() directly.
 import { MOCK_CASES } from "./mock";
-import type { ApiErrorBody, CaseSummary, LoginResult, NewComplaint } from "./types";
+import type { ApiErrorBody, CaseSummary, CaseView, DecisionAction, DecisionResult, LoginResult, NewComplaint, OperationalMetrics } from "./types";
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 const BASE = "/api/v1";
@@ -42,4 +42,16 @@ export async function listCases(): Promise<CaseSummary[]> {
 export async function createComplaint(data: NewComplaint): Promise<{ id: string }> {
   if (USE_MOCK) return { id: "c-new" };
   return request<{ id: string }>("/complaints", { method: "POST", body: JSON.stringify(data) });
+}
+
+export async function getCase(id: string): Promise<CaseView> {
+  return request<CaseView>(`/complaints/${id}`);
+}
+
+export async function decide(id: string, body: { action: DecisionAction; final_text?: string; expected_version: number }): Promise<DecisionResult> {
+  return request<DecisionResult>(`/complaints/${id}/decision`, { method: "POST", body: JSON.stringify(body) });
+}
+
+export async function getMetrics(): Promise<OperationalMetrics> {
+  return request<OperationalMetrics>("/metrics/operational");
 }
