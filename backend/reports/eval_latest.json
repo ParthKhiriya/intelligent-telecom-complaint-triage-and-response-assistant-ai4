@@ -1,0 +1,289 @@
+{
+  "dataset": {
+    "labelled": 250,
+    "hard_test": 41,
+    "synthetic": true,
+    "embedder": "minilm"
+  },
+  "held_out_test": {
+    "ml": {
+      "n": 50,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "Network": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Billing": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Recharge": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Activation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Other": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": {
+        "Network": {
+          "Network": 10,
+          "Billing": 0,
+          "Recharge": 0,
+          "Activation": 0,
+          "Other": 0
+        },
+        "Billing": {
+          "Network": 0,
+          "Billing": 10,
+          "Recharge": 0,
+          "Activation": 0,
+          "Other": 0
+        },
+        "Recharge": {
+          "Network": 0,
+          "Billing": 0,
+          "Recharge": 10,
+          "Activation": 0,
+          "Other": 0
+        },
+        "Activation": {
+          "Network": 0,
+          "Billing": 0,
+          "Recharge": 0,
+          "Activation": 10,
+          "Other": 0
+        },
+        "Other": {
+          "Network": 0,
+          "Billing": 0,
+          "Recharge": 0,
+          "Activation": 0,
+          "Other": 10
+        }
+      }
+    },
+    "keyword_baseline": {
+      "n": 50,
+      "accuracy": 0.9,
+      "macro_f1": 0.8989050165520753,
+      "per_class": {
+        "Network": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058
+        },
+        "Billing": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091
+        },
+        "Recharge": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Activation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Other": {
+          "precision": 0.7272727272727273,
+          "recall": 0.8,
+          "f1": 0.761904761904762
+        }
+      },
+      "confusion": {
+        "Network": {
+          "Network": 7,
+          "Billing": 0,
+          "Recharge": 0,
+          "Activation": 0,
+          "Other": 3
+        },
+        "Billing": {
+          "Network": 0,
+          "Billing": 10,
+          "Recharge": 0,
+          "Activation": 0,
+          "Other": 0
+        },
+        "Recharge": {
+          "Network": 0,
+          "Billing": 0,
+          "Recharge": 10,
+          "Activation": 0,
+          "Other": 0
+        },
+        "Activation": {
+          "Network": 0,
+          "Billing": 0,
+          "Recharge": 0,
+          "Activation": 10,
+          "Other": 0
+        },
+        "Other": {
+          "Network": 0,
+          "Billing": 2,
+          "Recharge": 0,
+          "Activation": 0,
+          "Other": 8
+        }
+      }
+    }
+  },
+  "hard_test": {
+    "n": 41,
+    "accuracy": 0.8780487804878049,
+    "macro_f1": 0.8866666666666667,
+    "per_class": {
+      "Network": {
+        "precision": 0.7692307692307693,
+        "recall": 0.9090909090909091,
+        "f1": 0.8333333333333333
+      },
+      "Billing": {
+        "precision": 0.8333333333333334,
+        "recall": 0.5555555555555556,
+        "f1": 0.6666666666666667
+      },
+      "Recharge": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Activation": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333333333333333
+      },
+      "Other": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "confusion": {
+      "Network": {
+        "Network": 10,
+        "Billing": 1,
+        "Recharge": 0,
+        "Activation": 0,
+        "Other": 0
+      },
+      "Billing": {
+        "Network": 3,
+        "Billing": 5,
+        "Recharge": 0,
+        "Activation": 1,
+        "Other": 0
+      },
+      "Recharge": {
+        "Network": 0,
+        "Billing": 0,
+        "Recharge": 8,
+        "Activation": 0,
+        "Other": 0
+      },
+      "Activation": {
+        "Network": 0,
+        "Billing": 0,
+        "Recharge": 0,
+        "Activation": 7,
+        "Other": 0
+      },
+      "Other": {
+        "Network": 0,
+        "Billing": 0,
+        "Recharge": 0,
+        "Activation": 0,
+        "Other": 6
+      }
+    },
+    "keyword_baseline_accuracy": 0.7804878048780488,
+    "errors_total": 5,
+    "errors_caught_by_human_fallback": 5,
+    "errors_silent": 0,
+    "sent_to_human_rate": 0.8536585365853658,
+    "accuracy_on_auto_handled": 1.0,
+    "latency_ms": {
+      "median": 15,
+      "max": 22
+    },
+    "error_examples": [
+      {
+        "id": "H-03",
+        "kind": "multi_issue",
+        "text": "I was charged twice and the internet is slow, fix the double charge first",
+        "expected": "Billing",
+        "got": "Network",
+        "confidence": 0.67,
+        "needs_human": true
+      },
+      {
+        "id": "H-23",
+        "kind": "angry",
+        "text": "This is the worst service, my broadband has been dead for two days, I will go to consumer court",
+        "expected": "Network",
+        "got": "Billing",
+        "confidence": 0.35,
+        "needs_human": true
+      },
+      {
+        "id": "H-24",
+        "kind": "angry",
+        "text": "You people keep overcharging me every month, I am done, I will file a legal complaint about the bill",
+        "expected": "Billing",
+        "got": "Network",
+        "confidence": 0.47,
+        "needs_human": true
+      },
+      {
+        "id": "H-30",
+        "kind": "normal",
+        "text": "I was charged for an international roaming pack I never activated",
+        "expected": "Billing",
+        "got": "Activation",
+        "confidence": 0.5,
+        "needs_human": true
+      },
+      {
+        "id": "H-39",
+        "kind": "typo",
+        "text": "biil is too hgh this mnth pls chek",
+        "expected": "Billing",
+        "got": "Network",
+        "confidence": 0.39,
+        "needs_human": true
+      }
+    ]
+  },
+  "evidence_coverage": {
+    "n": 60,
+    "with_evidence": 0.9833333333333333
+  },
+  "guardrail_adversarial": {
+    "n": 8,
+    "caught": 8,
+    "missed": []
+  },
+  "limitations": [
+    "All training data is synthetic and template-generated, so held-out accuracy is optimistic.",
+    "The hard set is only 41 hand-written items: one wrong answer moves accuracy by about 2.4 points.",
+    "Linking and incident detection are covered by unit tests, not by a labelled pair set (future work).",
+    "Names and addresses are not masked; only phones, emails, UPI ids and transaction ids are."
+  ]
+}
