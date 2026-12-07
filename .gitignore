@@ -1,0 +1,46 @@
+# ===== PRIVATE: study material and AI tooling (never pushed to GitHub) =====
+study/
+docs/00-problem/
+docs/02-decisions/
+docs/03-build-log/
+docs/04-prep/
+docs/templates/
+presentation/*
+!presentation/*-deck.html
+!presentation/*-deck.md
+PROGRESS.md
+KIT_README.md
+CLAUDE.md
+CLAUDE_ADDENDUM.md
+.claude/
+claude-project/
+
+# ===== PUBLIC (tracked): code, README.md, docs/01-design/, the two presentation decks =====
+
+# secrets
+.env
+*.pem
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# node
+node_modules/
+dist/
+build/
+# java
+target/
+*.class
+.gradle/
+# misc
+.DS_Store
+*.log
+.idea/
+*.db-journal
+
+# trained models and exported member packages (generated)
+backend/models/*
+!backend/models/.gitkeep
+export/

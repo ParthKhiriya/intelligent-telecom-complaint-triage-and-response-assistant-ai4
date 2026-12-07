@@ -1,0 +1,3 @@
+-- Owner: M2 (Data)
+-- Step 1a: create tables, constraints and indexes exactly as in docs/01-design/DATA_MODEL.md.
+-- Must be idempotent (CREATE TABLE IF NOT EXISTS ...).

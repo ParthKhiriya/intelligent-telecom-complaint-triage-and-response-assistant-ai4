@@ -1,0 +1,32 @@
+{
+  "_comment": "Small synthetic knowledge base for tests (the real KB lives in backend/data/kb and is written by M4). Written in our own words, not copied from any operator.",
+  "items": [
+    {"id": "FAQ-NET-02", "type": "faq", "title": "Mobile data not working", "category": "Network", "service": "mobile_data", "location_norm": null,
+     "body": "If mobile data or internet is not working: switch airplane mode on and off, check that mobile data is enabled and the APN settings are correct, restart the phone, and try another location. If the problem continues, the agent should check for a known outage in the area and escalate.",
+     "valid_from": null, "valid_to": null, "approved": true},
+    {"id": "FAQ-RCH-01", "type": "faq", "title": "Recharge successful but plan not active", "category": "Recharge", "service": "prepaid", "location_norm": null,
+     "body": "If the payment was debited but the plan is not active: the agent should verify the transaction status in the recharge system. Payment gateway delays can occur. Do not promise a refund or an activation time; update the customer after verification.",
+     "valid_from": null, "valid_to": null, "approved": true},
+    {"id": "FAQ-RCH-03", "type": "faq", "title": "Data add-on not credited after recharge", "category": "Recharge", "service": "prepaid", "location_norm": null,
+     "body": "If a data add-on pack is not credited after a recharge: confirm the pack name and payment time, verify the transaction and the pack status, and escalate to the recharge support team if the pack is missing.",
+     "valid_from": null, "valid_to": null, "approved": true},
+    {"id": "FAQ-BIL-01", "type": "faq", "title": "Unexpected charges on postpaid bill", "category": "Billing", "service": "postpaid", "location_norm": null,
+     "body": "For unexpected charges on a postpaid bill: ask which bill period and which item, compare with the plan rental and add-ons on the invoice, and escalate to the billing team if the charge is not explained.",
+     "valid_from": null, "valid_to": null, "approved": true},
+    {"id": "FAQ-ACT-01", "type": "faq", "title": "New SIM not activated", "category": "Activation", "service": null, "location_norm": null,
+     "body": "If a new SIM is not activated: confirm that KYC verification is complete, ask when and where the SIM was bought, and guide the customer through the activation steps. Escalate if verification shows complete but the SIM is still inactive.",
+     "valid_from": null, "valid_to": null, "approved": true},
+    {"id": "BUL-JDH-03", "type": "outage_bulletin", "title": "Planned maintenance: Sardarpura tower, Jodhpur", "category": "Network", "service": "mobile_data", "location_norm": "jodhpur/sardarpura",
+     "body": "Planned tower maintenance in Sardarpura, Jodhpur may affect mobile data and internet in the area. Network operations are working on it. No restoration time has been published.",
+     "valid_from": "2026-12-07T07:00:00+05:30", "valid_to": "2026-12-07T13:00:00+05:30", "approved": true},
+    {"id": "BUL-JDH-01", "type": "outage_bulletin", "title": "Expired: fibre cut in Jodhpur", "category": "Network", "service": "mobile_data", "location_norm": "jodhpur",
+     "body": "A fibre cut affected mobile data in parts of Jodhpur. This notice is no longer active.",
+     "valid_from": "2026-11-01T07:00:00+05:30", "valid_to": "2026-11-01T20:00:00+05:30", "approved": true},
+    {"id": "BUL-DEL-02", "type": "outage_bulletin", "title": "Outage in Delhi NCR", "category": "Network", "service": "mobile_data", "location_norm": "delhi",
+     "body": "A network fault is affecting mobile data in parts of Delhi.",
+     "valid_from": "2026-12-07T06:00:00+05:30", "valid_to": "2026-12-08T06:00:00+05:30", "approved": true},
+    {"id": "FAQ-NET-99", "type": "faq", "title": "DRAFT: unapproved network article", "category": "Network", "service": "mobile_data", "location_norm": null,
+     "body": "Unapproved draft article about internet and mobile data not working. Must never be retrieved.",
+     "valid_from": null, "valid_to": null, "approved": false}
+  ]
+}

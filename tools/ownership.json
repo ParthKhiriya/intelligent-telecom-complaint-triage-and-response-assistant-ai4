@@ -1,0 +1,52 @@
+{
+  "_comment": "Who owns which files. A file with several matching patterns belongs to the MOST SPECIFIC (longest) pattern. 'shared' files are read-only context copied to every member by tools/export_member.py.",
+  "members": {
+    "M1": {
+      "name": "Leader",
+      "role": "Platform, API and orchestration",
+      "tests": "tests/m1_platform",
+      "own": [
+        "backend/app/main.py", "backend/app/core/**", "backend/app/domain/**", "backend/app/schemas/**", "backend/app/api/**",
+        "backend/app/triage/service.py", "backend/app/__init__.py",
+        "backend/tests/**", "backend/pytest.ini", "backend/requirements.txt", "backend/requirements-ml.txt", "backend/.env.example",
+        "backend/setup.ps1", "README.md", "tools/**", "docker-compose.yml", "presentation/**"
+      ]
+    },
+    "M2": {
+      "name": "Member 2",
+      "role": "Data, cases, auth and the agent console",
+      "tests": "tests/m2_data",
+      "own": [
+        "backend/db/**", "backend/scripts/**", "backend/app/repositories/**", "backend/app/cases/**",
+        "backend/app/core/security.py", "backend/app/api/routes_auth.py", "backend/app/api/routes_decisions.py", "backend/app/api/routes_metrics.py",
+        "backend/tests/m2_data/**", "frontend/**"
+      ]
+    },
+    "M3": {
+      "name": "Member 3",
+      "role": "ML: masking, classification, linking and evaluation",
+      "tests": "tests/m3_ml",
+      "own": [
+        "backend/app/triage/**", "backend/app/ml/**", "backend/app/evaluation/**", "backend/scripts/generate_dataset.py",
+        "backend/data/**", "backend/reports/**", "backend/tests/m3_ml/**"
+      ]
+    },
+    "M4": {
+      "name": "Member 4",
+      "role": "Knowledge, actions, drafting and safety",
+      "tests": "tests/m4_safety",
+      "own": [
+        "backend/data/kb/**", "backend/data/adversarial_prompts.jsonl", "backend/app/llm/**", "backend/app/prompts/**",
+        "backend/app/triage/retrieval.py", "backend/app/triage/actions.py", "backend/app/triage/guardrail.py", "backend/app/triage/drafting.py",
+        "backend/app/api/routes_knowledge.py", "backend/tests/m4_safety/**"
+      ]
+    }
+  },
+  "shared": [
+    "backend/app/__init__.py", "backend/app/**/__init__.py", "backend/app/core/config.py", "backend/app/core/errors.py", "backend/app/core/clock.py",
+    "backend/app/domain/**", "backend/app/schemas/**", "backend/app/repositories/base.py",
+    "backend/tests/__init__.py", "backend/tests/conftest.py", "backend/tests/fakes.py", "backend/tests/sample_data/**",
+    "backend/pytest.ini", "backend/requirements.txt", "backend/requirements-ml.txt", "backend/.env.example", "backend/setup.ps1",
+    "docs/01-design/*.md"
+  ]
+}

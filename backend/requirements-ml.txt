@@ -1,0 +1,4 @@
+# OPTIONAL: semantic embeddings (MiniLM). Large download (pulls PyTorch).
+# The whole test-suite and the app work WITHOUT this; they fall back to TF-IDF embeddings.
+# Install only on the machine that runs the demo:  pip install -r requirements-ml.txt
+sentence-transformers>=3.0
