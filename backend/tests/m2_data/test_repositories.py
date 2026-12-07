@@ -106,13 +106,14 @@ def test_links_and_evidence_round_trip(uow_factory):
 
 
 def test_incident_create_find_and_increment(uow_factory):
-    inc = Incident(id=new_id(), category=Category.NETWORK, service=Service.MOBILE_DATA, location_norm="jodhpur/sardarpura",
+    place = f"jodhpur/{new_id()[:8]}"  # unique per run: the Postgres test database keeps rows between runs
+    inc = Incident(id=new_id(), category=Category.NETWORK, service=Service.MOBILE_DATA, location_norm=place,
                    status=IncidentStatus.SUSPECTED, complaint_count=3, first_seen_at=FROZEN_NOW, last_seen_at=FROZEN_NOW)
     with uow_factory() as uow:
         uow.incidents.create(inc)
         uow.commit()
     with uow_factory() as uow:
-        found = uow.incidents.find_open(Service.MOBILE_DATA, "jodhpur/sardarpura", Category.NETWORK, FROZEN_NOW - timedelta(hours=6))
+        found = uow.incidents.find_open(Service.MOBILE_DATA, place, Category.NETWORK, FROZEN_NOW - timedelta(hours=6))
         assert found is not None and found.id == inc.id
         assert uow.incidents.find_open(Service.MOBILE_DATA, "delhi", Category.NETWORK, FROZEN_NOW - timedelta(hours=6)) is None
         uow.incidents.increment(inc.id, FROZEN_NOW + timedelta(minutes=10))

@@ -119,8 +119,23 @@ def uow_factory(request):
     if request.param == "memory":
         from app.repositories.memory.store import make_memory_uow_factory
         return make_memory_uow_factory()
-    url = os.environ.get("TEST_DATABASE_URL")
+    url = os.environ.get("TEST_DATABASE_URL") or _dotenv_value("TEST_DATABASE_URL")
     if not url:
-        pytest.skip("postgres variant skipped: set TEST_DATABASE_URL to run it")
+        pytest.skip("postgres variant skipped: set TEST_DATABASE_URL (env var or backend/.env) to run it")
     from app.repositories.postgres.uow import make_postgres_uow_factory
-    return make_postgres_uow_factory(url)
+    from scripts.init_db import apply_schema
+    apply_schema(url)  # idempotent: creates the tables in the throwaway test database if they are missing
+    return make_postgres_uow_factory(url, pool_size=2)
+
+
+def _dotenv_value(name: str) -> str | None:
+    """Read one value from backend/.env so a developer can keep the test database URL next to the other settings.
+    (Settings itself is created with _env_file=None in tests, so .env never changes test behaviour otherwise.)"""
+    path = Path(__file__).resolve().parents[1] / ".env"
+    if not path.exists():
+        return None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        if key.strip() == name and value.strip():
+            return value.strip()
+    return None

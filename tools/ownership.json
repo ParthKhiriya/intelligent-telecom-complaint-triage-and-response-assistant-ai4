@@ -36,7 +36,7 @@
       "role": "Knowledge, actions, drafting and safety",
       "tests": "tests/m4_safety",
       "own": [
-        "backend/data/kb/**", "backend/data/adversarial_prompts.jsonl", "backend/app/llm/**", "backend/app/prompts/**",
+        "backend/data/kb/**", "backend/data/adversarial_prompts.jsonl", "backend/app/llm/**", "backend/app/knowledge/**", "backend/app/prompts/**",
         "backend/app/triage/retrieval.py", "backend/app/triage/actions.py", "backend/app/triage/guardrail.py", "backend/app/triage/drafting.py",
         "backend/app/api/routes_knowledge.py", "backend/tests/m4_safety/**"
       ]

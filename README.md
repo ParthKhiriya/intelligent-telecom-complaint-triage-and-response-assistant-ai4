@@ -6,8 +6,8 @@ possible network incidents, retrieves approved knowledge as evidence, recommends
 rule table, and drafts a reply that passes a safety guardrail. **A human agent always makes the final
 decision**; every step is audited and measured.
 
-> Status: Steps 0 and 1 complete (contracts, test kit, app skeleton, storage, masking, classifier, retrieval,
-> console shell). Wiring into one pipeline is Step 2; until then many tests show `SKIPPED (not implemented yet)`, which is intended.
+> Status: Steps 0 to 2 complete: `POST /api/v1/complaints` runs the pipeline (masking, classification, evidence,
+> action, guarded draft) and `GET /complaints` lists cases. Duplicate/incident linking, login and decisions come in Steps 3 and 4; until then many tests show `SKIPPED (not implemented yet)`, which is intended.
 
 ## Architecture (modular monolith)
 

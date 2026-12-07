@@ -31,7 +31,7 @@ def all_files(root: Path = REPO) -> list[str]:
     """Repo-relative posix paths of project files (skips virtualenvs, caches, private folders)."""
     found = []
     for p in root.rglob("*"):
-        if p.is_file() and not (set(p.relative_to(root).parts) & SKIP_DIRS) and not p.name.endswith(".pyc"):
+        if p.is_file() and not (set(p.relative_to(root).parts) & SKIP_DIRS) and not p.name.endswith(".pyc") and p.name != ".env":  # .env holds real secrets: never listed, never exported
             found.append(p.relative_to(root).as_posix())
     return sorted(found)
 

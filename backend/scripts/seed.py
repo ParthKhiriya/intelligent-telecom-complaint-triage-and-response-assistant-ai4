@@ -8,7 +8,6 @@ depend on the fitted vocabulary, so they would be wrong after any change; with T
 knowledge base in memory at startup (Step 2) and the stored embedding stays NULL."""
 from __future__ import annotations
 
-import json
 import logging
 import sys
 import uuid
@@ -16,27 +15,12 @@ from pathlib import Path
 
 from app.core.config import Settings, get_settings
 from app.core.security import hash_password
-from app.domain.enums import Category, KnowledgeType, Role, Service
-from app.domain.models import Agent, KnowledgeItem
+from app.domain.enums import Role
+from app.domain.models import Agent
+from app.knowledge.loader import load_knowledge
 from app.repositories.base import UnitOfWorkFactory
 
-KB_FILES = ("faqs.json", "bulletins.json", "resolved.json")
 log = logging.getLogger("seed")
-
-
-def _parse_dt(value: str | None):
-    from datetime import datetime
-    return datetime.fromisoformat(value) if value else None
-
-
-def load_knowledge(kb_dir: Path, embedder=None) -> list[KnowledgeItem]:
-    raw = [i for name in KB_FILES for i in json.loads((kb_dir / name).read_text(encoding="utf-8"))["items"]]
-    vectors = embedder.embed([f"{i['title']}. {i['body']}" for i in raw]) if embedder is not None else None
-    return [KnowledgeItem(
-        id=i["id"], type=KnowledgeType(i["type"]), title=i["title"], body=i["body"],
-        category=Category(i["category"]) if i["category"] else None, service=Service(i["service"]) if i["service"] else None,
-        location_norm=i["location_norm"], valid_from=_parse_dt(i["valid_from"]), valid_to=_parse_dt(i["valid_to"]),
-        approved=i["approved"], embedding=vectors[n].tolist() if vectors is not None else None) for n, i in enumerate(raw)]
 
 
 def seed(uow_factory: UnitOfWorkFactory, settings: Settings, kb_dir: Path, embedder=None) -> dict:

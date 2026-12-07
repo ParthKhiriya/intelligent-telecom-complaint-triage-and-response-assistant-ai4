@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import logging
 import uuid
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import routes_health
+from app.api import routes_complaints, routes_health
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError
 from app.core.logging import request_id_var, setup_logging
@@ -23,12 +24,22 @@ def _error(status: int, code: str, message: str, details: list | None = None) ->
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message, "details": details or []}})
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, services=None) -> FastAPI:
     settings = settings or get_settings()
     setup_logging(settings.log_level)
-    app = FastAPI(title="TriageAssist", version="0.1.0")
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        # Build the heavy objects (model, embedder, knowledge base) once at startup, not on the first request.
+        # Tests that do not enter the app context (plain TestClient) skip this and may pass services themselves.
+        if app.state.services is None:
+            from app.core.container import build_services
+            app.state.services = build_services(settings)
+        yield
+
+    app = FastAPI(title="TriageAssist", version="0.1.0", lifespan=lifespan)
     app.state.settings = settings
-    app.state.services = None  # filled by core/container.build_services from Step 2
+    app.state.services = services
 
     origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
@@ -65,6 +76,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return _error(500, "INTERNAL_ERROR", "Something went wrong.")
 
     app.include_router(routes_health.router, prefix=API_PREFIX)
+    app.include_router(routes_complaints.router, prefix=API_PREFIX)
     log.info("app created (storage=%s, llm=%s)", settings.storage, settings.llm_provider)
     return app
 
@@ -76,5 +88,6 @@ def get_app() -> FastAPI:  # pragma: no cover  (uvicorn app.main:app uses the la
 def __getattr__(name: str):
     """Lets `uvicorn app.main:app` work without building an app at import time (tests import this module)."""
     if name == "app":
-        return create_app()
+        globals()["app"] = create_app()  # cache: uvicorn asks for the attribute more than once
+        return globals()["app"]
     raise AttributeError(name)
