@@ -111,3 +111,7 @@ def test_pipeline_runs_end_to_end_on_postgres():
     assert posted.status_code == 201
     assert pg_client.get(f"/api/v1/complaints/{posted.json()['id']}").json() == posted.json()
     assert pg_client.get("/api/v1/complaints").json()["total"] >= 1
+
+
+def test_health_reports_the_embedder_actually_in_use(client):
+    assert client.get("/api/v1/health").json()["embedder"] == "tfidf"
