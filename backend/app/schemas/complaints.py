@@ -148,6 +148,8 @@ class CaseView(BaseModel):
     suggested_action: ActionOut
     draft: DraftOut
     processing_ms: int = 0
+    llm_trace: list[dict] = []
+    decision: dict | None = None
 
 
 class CaseSummary(BaseModel):

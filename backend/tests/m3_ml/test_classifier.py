@@ -63,3 +63,9 @@ def test_urgency_rules(clf, category, text, related, expected, reason):
     assert result.urgency == expected
     if reason:
         assert reason in result.reasons
+
+
+def test_legal_or_harassment_language_jumps_to_high_urgency(clf):
+    for text in ("I will go to consumer court", "this is harassment", "my lawyer will write to you"):
+        result = clf.assess_urgency(Category.BILLING, text, 0)
+        assert result.urgency == Urgency.HIGH and any(r.startswith("escalation:") for r in result.reasons)

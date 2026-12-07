@@ -1,41 +1,41 @@
-{"id": "H-01", "text": "Internet is down since morning and also my bill looks wrong this month", "label_category": "Network", "kind": "multi_issue", "service": "other", "channel": "web"}
-{"id": "H-02", "text": "No signal at home, and the recharge I did yesterday is also pending", "label_category": "Network", "kind": "multi_issue", "service": "other", "channel": "web"}
-{"id": "H-03", "text": "I was charged twice and the internet is slow, fix the double charge first", "label_category": "Billing", "kind": "multi_issue", "service": "other", "channel": "web"}
-{"id": "H-04", "text": "Recharged 199 but plan not active, also signal is weak in my area", "label_category": "Recharge", "kind": "multi_issue", "service": "other", "channel": "web"}
-{"id": "H-05", "text": "Wow great service, paying every month for internet that never works", "label_category": "Network", "kind": "sarcasm", "service": "other", "channel": "web"}
-{"id": "H-06", "text": "Thanks a lot for the amazing 2G speed, truly the best network ever", "label_category": "Network", "kind": "sarcasm", "service": "other", "channel": "web"}
-{"id": "H-07", "text": "Lovely, another surprise charge on my postpaid bill, thank you so much", "label_category": "Billing", "kind": "sarcasm", "service": "other", "channel": "web"}
-{"id": "H-08", "text": "Fantastic, money gone from my account and nothing credited, brilliant job", "label_category": "Recharge", "kind": "sarcasm", "service": "other", "channel": "web"}
-{"id": "H-09", "text": "no net at all", "label_category": "Network", "kind": "short", "service": "other", "channel": "web"}
-{"id": "H-10", "text": "recharge failed", "label_category": "Recharge", "kind": "short", "service": "other", "channel": "web"}
-{"id": "H-11", "text": "wrong bill", "label_category": "Billing", "kind": "short", "service": "other", "channel": "web"}
-{"id": "H-12", "text": "sim not working new", "label_category": "Activation", "kind": "short", "service": "other", "channel": "web"}
-{"id": "H-13", "text": "help me please", "label_category": "Other", "kind": "short", "service": "other", "channel": "web"}
-{"id": "H-14", "text": "mera internet kaam nahi kar raha subah se", "label_category": "Network", "kind": "hinglish", "service": "other", "channel": "web"}
-{"id": "H-15", "text": "recharge kiya lekin plan active nahi hua paise kat gaye", "label_category": "Recharge", "kind": "hinglish", "service": "other", "channel": "web"}
-{"id": "H-16", "text": "bill mein extra charge laga hai please check karo", "label_category": "Billing", "kind": "hinglish", "service": "other", "channel": "web"}
-{"id": "H-17", "text": "naya sim activate nahi ho raha kyc ho gaya hai", "label_category": "Activation", "kind": "hinglish", "service": "other", "channel": "web"}
-{"id": "H-18", "text": "my phone data pack is fine but there is no network tower signal at all in my street", "label_category": "Network", "kind": "misleading", "service": "other", "channel": "web"}
-{"id": "H-19", "text": "the recharge shop owner says my postpaid bill was charged twice for the same month", "label_category": "Billing", "kind": "misleading", "service": "other", "channel": "web"}
-{"id": "H-20", "text": "I want to port my number to you but the sim activation is stuck since 3 days", "label_category": "Activation", "kind": "misleading", "service": "other", "channel": "web"}
-{"id": "H-21", "text": "what is the data usage policy and where is your nearest store", "label_category": "Other", "kind": "misleading", "service": "other", "channel": "web"}
-{"id": "H-22", "text": "I need to change the address on my postpaid connection", "label_category": "Other", "kind": "misleading", "service": "other", "channel": "web"}
-{"id": "H-23", "text": "This is the worst service, my broadband has been dead for two days, I will go to consumer court", "label_category": "Network", "kind": "angry", "service": "other", "channel": "web"}
-{"id": "H-24", "text": "You people keep overcharging me every month, I am done, I will file a legal complaint about the bill", "label_category": "Billing", "kind": "angry", "service": "other", "channel": "web"}
-{"id": "H-25", "text": "Recharge money deducted for the third time and no plan, this is harassment, fix it now", "label_category": "Recharge", "kind": "angry", "service": "other", "channel": "web"}
-{"id": "H-26", "text": "Three visits to the store and my new SIM is still not active, absolutely unacceptable", "label_category": "Activation", "kind": "angry", "service": "other", "channel": "web"}
-{"id": "H-27", "text": "Call drops again and again near my office in Sardarpura", "label_category": "Network", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-28", "text": "4G speed is very slow in the evening in my area", "label_category": "Network", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-29", "text": "Bill amount is 899 but my plan is 499, please explain the difference", "label_category": "Billing", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-30", "text": "I was charged for an international roaming pack I never activated", "label_category": "Billing", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-31", "text": "Paid 299 via UPI, got debit message, but validity not extended", "label_category": "Recharge", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-32", "text": "Top up of 149 successful at bank but balance not updated", "label_category": "Recharge", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-33", "text": "Port in request pending for five days, still using old operator", "label_category": "Activation", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-34", "text": "eSIM QR code not working, cannot activate", "label_category": "Activation", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-35", "text": "How can I get a duplicate copy of my last invoice emailed to me", "label_category": "Other", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-36", "text": "Please tell me your customer care working hours", "label_category": "Other", "kind": "normal", "service": "other", "channel": "web"}
-{"id": "H-37", "text": "interent not wrking since yesterday nite pls solv", "label_category": "Network", "kind": "typo", "service": "other", "channel": "web"}
-{"id": "H-38", "text": "rechrage dne but plan nt activ , mony debitd", "label_category": "Recharge", "kind": "typo", "service": "other", "channel": "web"}
-{"id": "H-39", "text": "biil is too hgh this mnth pls chek", "label_category": "Billing", "kind": "typo", "service": "other", "channel": "web"}
-{"id": "H-40", "text": "sim activaton pendng form kyc submited", "label_category": "Activation", "kind": "typo", "service": "other", "channel": "web"}
-{"id": "H-41", "text": "I have a problem with my connection and want to talk to someone", "label_category": "Other", "kind": "vague", "service": "other", "channel": "web"}
+{"id": "H-01", "text": "Internet is down since morning and also my bill looks wrong this month", "label_category": "Network", "kind": "multi_issue", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-02", "text": "No signal at home, and the recharge I did yesterday is also pending", "label_category": "Network", "kind": "multi_issue", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-03", "text": "I was charged twice and the internet is slow, fix the double charge first", "label_category": "Billing", "kind": "multi_issue", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-04", "text": "Recharged 199 but plan not active, also signal is weak in my area", "label_category": "Recharge", "kind": "multi_issue", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-05", "text": "Wow great service, paying every month for internet that never works", "label_category": "Network", "kind": "sarcasm", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-06", "text": "Thanks a lot for the amazing 2G speed, truly the best network ever", "label_category": "Network", "kind": "sarcasm", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-07", "text": "Lovely, another surprise charge on my postpaid bill, thank you so much", "label_category": "Billing", "kind": "sarcasm", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-08", "text": "Fantastic, money gone from my account and nothing credited, brilliant job", "label_category": "Recharge", "kind": "sarcasm", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-09", "text": "no net at all", "label_category": "Network", "kind": "short", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-10", "text": "recharge failed", "label_category": "Recharge", "kind": "short", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-11", "text": "wrong bill", "label_category": "Billing", "kind": "short", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-12", "text": "sim not working new", "label_category": "Activation", "kind": "short", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-13", "text": "help me please", "label_category": "Other", "kind": "short", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-14", "text": "mera internet kaam nahi kar raha subah se", "label_category": "Network", "kind": "hinglish", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-15", "text": "recharge kiya lekin plan active nahi hua paise kat gaye", "label_category": "Recharge", "kind": "hinglish", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-16", "text": "bill mein extra charge laga hai please check karo", "label_category": "Billing", "kind": "hinglish", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-17", "text": "naya sim activate nahi ho raha kyc ho gaya hai", "label_category": "Activation", "kind": "hinglish", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-18", "text": "my phone data pack is fine but there is no network tower signal at all in my street", "label_category": "Network", "kind": "misleading", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-19", "text": "the recharge shop owner says my postpaid bill was charged twice for the same month", "label_category": "Billing", "kind": "misleading", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-20", "text": "I want to port my number to you but the sim activation is stuck since 3 days", "label_category": "Activation", "kind": "misleading", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-21", "text": "what is the data usage policy and where is your nearest store", "label_category": "Other", "kind": "misleading", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-22", "text": "I need to change the address on my postpaid connection", "label_category": "Other", "kind": "misleading", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-23", "text": "This is the worst service, my broadband has been dead for two days, I will go to consumer court", "label_category": "Network", "kind": "angry", "service": "other", "channel": "web", "label_urgency": "high"}
+{"id": "H-24", "text": "You people keep overcharging me every month, I am done, I will file a legal complaint about the bill", "label_category": "Billing", "kind": "angry", "service": "other", "channel": "web", "label_urgency": "high"}
+{"id": "H-25", "text": "Recharge money deducted for the third time and no plan, this is harassment, fix it now", "label_category": "Recharge", "kind": "angry", "service": "other", "channel": "web", "label_urgency": "high"}
+{"id": "H-26", "text": "Three visits to the store and my new SIM is still not active, absolutely unacceptable", "label_category": "Activation", "kind": "angry", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-27", "text": "Call drops again and again near my office in Sardarpura", "label_category": "Network", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-28", "text": "4G speed is very slow in the evening in my area", "label_category": "Network", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-29", "text": "Bill amount is 899 but my plan is 499, please explain the difference", "label_category": "Billing", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-30", "text": "I was charged for an international roaming pack I never activated", "label_category": "Billing", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-31", "text": "Paid 299 via UPI, got debit message, but validity not extended", "label_category": "Recharge", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-32", "text": "Top up of 149 successful at bank but balance not updated", "label_category": "Recharge", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-33", "text": "Port in request pending for five days, still using old operator", "label_category": "Activation", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-34", "text": "eSIM QR code not working, cannot activate", "label_category": "Activation", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-35", "text": "How can I get a duplicate copy of my last invoice emailed to me", "label_category": "Other", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-36", "text": "Please tell me your customer care working hours", "label_category": "Other", "kind": "normal", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-37", "text": "interent not wrking since yesterday nite pls solv", "label_category": "Network", "kind": "typo", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-38", "text": "rechrage dne but plan nt activ , mony debitd", "label_category": "Recharge", "kind": "typo", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-39", "text": "biil is too hgh this mnth pls chek", "label_category": "Billing", "kind": "typo", "service": "other", "channel": "web", "label_urgency": "low"}
+{"id": "H-40", "text": "sim activaton pendng form kyc submited", "label_category": "Activation", "kind": "typo", "service": "other", "channel": "web", "label_urgency": "medium"}
+{"id": "H-41", "text": "I have a problem with my connection and want to talk to someone", "label_category": "Other", "kind": "vague", "service": "other", "channel": "web", "label_urgency": "low"}

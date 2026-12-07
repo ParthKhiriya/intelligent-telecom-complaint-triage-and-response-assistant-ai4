@@ -1,6 +1,6 @@
 // Owner: M2 (Data & Console). One place that talks to the backend. Pages never call fetch() directly.
 import { MOCK_CASES } from "./mock";
-import type { ApiErrorBody, CaseSummary, CaseView, DecisionAction, DecisionResult, LoginResult, NewComplaint, OperationalMetrics } from "./types";
+import type { ApiErrorBody, AuditEvent, CaseSummary, CaseView, DecisionAction, DecisionResult, LoginResult, NewComplaint, OperationalMetrics } from "./types";
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 const BASE = "/api/v1";
@@ -13,7 +13,10 @@ export class ApiError extends Error {
 }
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
-export const setToken = (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY));
+const ROLE_KEY = "triage_role";
+export const getRole = () => localStorage.getItem(ROLE_KEY);
+export const setRole = (r: string | null) => (r ? localStorage.setItem(ROLE_KEY, r) : localStorage.removeItem(ROLE_KEY));
+export const setToken = (t: string | null) => (t ? localStorage.setItem(TOKEN_KEY, t) : (localStorage.removeItem(TOKEN_KEY), localStorage.removeItem(ROLE_KEY)));
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = getToken();
@@ -54,4 +57,13 @@ export async function decide(id: string, body: { action: DecisionAction; final_t
 
 export async function getMetrics(): Promise<OperationalMetrics> {
   return request<OperationalMetrics>("/metrics/operational");
+}
+
+export async function getAudit(id: string): Promise<{ events: AuditEvent[] }> {
+  return request<{ events: AuditEvent[] }>(`/complaints/${id}/audit`);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function getEvaluation(): Promise<any> {
+  return request("/metrics/evaluation");
 }

@@ -134,6 +134,7 @@ class TriageService:
                                   "fallback_reasons": triage_row.fallback_reasons}),
                   ("action_suggested", {"code": str(triage_row.action_code), "evidence_ids": triage_row.action_evidence_ids}),
                   ("draft_generated", {"provider": draft.provider, "guardrail_passed": draft.guardrail_passed})]
+        events.append(("llm_trace", {"attempts": draft.trace}))  # full prompts and outputs, so every draft is traceable
         if links:
             events.insert(2, ("linked", {"links": [{"id": l.related_complaint_id, "type": str(l.link_type)} for l in links]}))
         if draft.rejected is not None:
@@ -184,4 +185,19 @@ class TriageService:
             suggested_action=ActionOut(code=t.action_code, text=t.action_text, evidence_ids=t.action_evidence_ids),
             draft=DraftOut(text=d.text, provider=d.provider, guardrail_passed=d.guardrail_passed,
                            violations=[ViolationOut(rule=v.rule, match=v.match) for v in d.violations]),
-            processing_ms=t.processing_ms)
+            processing_ms=t.processing_ms, llm_trace=self._trace(uow, complaint_id), decision=self._decision(uow, complaint_id))
+
+    @staticmethod
+    def _trace(uow: UnitOfWork, complaint_id: str) -> list[dict]:
+        for event in uow.audit.list_for(complaint_id):
+            if event.event_type == "llm_trace":
+                return event.payload.get("attempts", [])
+        return []
+
+    @staticmethod
+    def _decision(uow: UnitOfWork, complaint_id: str) -> dict | None:
+        d = uow.decisions.get_for(complaint_id)
+        if d is None:
+            return None
+        return {"action": str(d.action), "edited": d.edited, "edit_distance": d.edit_distance,
+                "triage_seconds": d.triage_seconds, "final_text": d.final_text, "decided_at": d.decided_at.isoformat()}

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends
 
-from app.api.deps import CurrentAgent, get_services, require_supervisor
+from app.api.deps import CurrentAgent, get_current_agent, get_services, require_supervisor
 from app.core import clock
 from app.core.errors import NotFound, ValidationFailed
 
@@ -25,7 +25,7 @@ def operational(start: datetime | None = None, end: datetime | None = None, _: C
 
 
 @router.get("/evaluation")
-def evaluation(_: CurrentAgent = Depends(require_supervisor), services=Depends(get_services)) -> dict:
+def evaluation(_: CurrentAgent = Depends(get_current_agent), services=Depends(get_services)) -> dict:
     path = Path(__file__).resolve().parents[2] / "reports" / "eval_latest.json"
     if not path.exists():
         raise NotFound("No evaluation report yet. Run: python -m app.evaluation.run")

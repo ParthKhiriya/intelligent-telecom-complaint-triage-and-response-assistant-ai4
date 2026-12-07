@@ -67,3 +67,17 @@ def test_approve_without_text_is_422(client):
     cid = client.post("/api/v1/complaints", json=BODY, headers=h).json()["id"]
     r = client.post(f"/api/v1/complaints/{cid}/decision", json={"action": "approve", "expected_version": 1}, headers=h)
     assert r.status_code == 422
+
+
+def test_case_exposes_the_llm_trace_and_decision(client):
+    h = _headers(client, "a@demo.local")
+    case = client.post("/api/v1/complaints", json=BODY, headers=h).json()
+    trace = case["llm_trace"]
+    assert trace and trace[-1]["provider"] == "template" and trace[-1]["system_prompt"] and trace[-1]["guardrail_passed"] is True
+    assert case["decision"] is None
+    client.post(f"/api/v1/complaints/{case['id']}/decision", headers=h,
+                json={"action": "approve", "final_text": case["draft"]["text"], "expected_version": 1})
+    after = client.get(f"/api/v1/complaints/{case['id']}", headers=h).json()
+    assert after["decision"]["action"] == "approve" and after["status"] == "decided"
+    events = [e["event_type"] for e in client.get(f"/api/v1/complaints/{case['id']}/audit", headers=h).json()["events"]]
+    assert "llm_trace" in events

@@ -177,6 +177,7 @@ class Draft:
     guardrail_passed: bool = True
     violations: list[Violation] = field(default_factory=list)
     rejected: "Draft | None" = None  # the unsafe first attempt, kept for audit when a fallback replaced it
+    trace: list[dict] = field(default_factory=list)  # one entry per LLM/template attempt: prompts, raw output, guardrail verdict
 
 
 # ---------------------------------------------------------------- M2: storage and cases

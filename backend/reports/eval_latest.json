@@ -2,8 +2,10 @@
   "dataset": {
     "labelled": 250,
     "hard_test": 41,
+    "duplicate_groups": 14,
     "synthetic": true,
-    "embedder": "minilm"
+    "embedder": "minilm",
+    "llm_provider_for_this_run": "template"
   },
   "held_out_test": {
     "ml": {
@@ -220,8 +222,8 @@
     "sent_to_human_rate": 0.8536585365853658,
     "accuracy_on_auto_handled": 1.0,
     "latency_ms": {
-      "median": 15,
-      "max": 22
+      "median": 52,
+      "max": 65
     },
     "error_examples": [
       {
@@ -271,6 +273,214 @@
       }
     ]
   },
+  "urgency": {
+    "n": 41,
+    "accuracy": 0.926829268292683,
+    "per_class": {
+      "low": {
+        "precision": 1.0,
+        "recall": 0.7857142857142857,
+        "f1": 0.88
+      },
+      "medium": {
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1": 0.9411764705882353
+      },
+      "high": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "confusion": {
+      "low": {
+        "low": 11,
+        "medium": 3,
+        "high": 0
+      },
+      "medium": {
+        "low": 0,
+        "medium": 24,
+        "high": 0
+      },
+      "high": {
+        "low": 0,
+        "medium": 0,
+        "high": 3
+      }
+    },
+    "high_urgency_missed": [],
+    "high_urgency_recall": 1.0
+  },
+  "linking": {
+    "n": 14,
+    "precision": 1.0,
+    "recall": 1.0,
+    "precision_at_3": 0.5238095238095238,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "false_links_on_hard_negatives": 0,
+    "incidents_created": [
+      "suspected"
+    ],
+    "items": [
+      {
+        "id": "D-01",
+        "group": "OUT-JDH",
+        "expected": [],
+        "returned": [],
+        "incident": null
+      },
+      {
+        "id": "D-02",
+        "group": "NEG-DEL",
+        "expected": [],
+        "returned": [],
+        "incident": null
+      },
+      {
+        "id": "D-03",
+        "group": "OUT-JDH",
+        "expected": [
+          "D-01"
+        ],
+        "returned": [
+          "D-01"
+        ],
+        "incident": null
+      },
+      {
+        "id": "D-04",
+        "group": "OUT-JPR",
+        "expected": [],
+        "returned": [],
+        "incident": null
+      },
+      {
+        "id": "D-05",
+        "group": "OUT-JDH",
+        "expected": [
+          "D-01",
+          "D-03"
+        ],
+        "returned": [
+          "D-01",
+          "D-03"
+        ],
+        "incident": "suspected"
+      },
+      {
+        "id": "D-06",
+        "group": "NEG-SVC",
+        "expected": [],
+        "returned": [],
+        "incident": null
+      },
+      {
+        "id": "D-07",
+        "group": "OUT-JPR",
+        "expected": [
+          "D-04"
+        ],
+        "returned": [
+          "D-04"
+        ],
+        "incident": null
+      },
+      {
+        "id": "D-08",
+        "group": "REP-1",
+        "expected": [],
+        "returned": [],
+        "incident": null
+      },
+      {
+        "id": "D-09",
+        "group": "OUT-JDH",
+        "expected": [
+          "D-01",
+          "D-03",
+          "D-05"
+        ],
+        "returned": [
+          "D-01",
+          "D-03",
+          "D-05"
+        ],
+        "incident": "suspected"
+      },
+      {
+        "id": "D-10",
+        "group": "OUT-JPR",
+        "expected": [
+          "D-04",
+          "D-07"
+        ],
+        "returned": [
+          "D-04",
+          "D-07"
+        ],
+        "incident": "suspected"
+      },
+      {
+        "id": "D-11",
+        "group": "REP-1",
+        "expected": [
+          "D-08"
+        ],
+        "returned": [
+          "D-08"
+        ],
+        "incident": null
+      },
+      {
+        "id": "D-12",
+        "group": "REP-2",
+        "expected": [],
+        "returned": [],
+        "incident": null
+      },
+      {
+        "id": "D-13",
+        "group": "NEG-RCH",
+        "expected": [],
+        "returned": [],
+        "incident": null
+      },
+      {
+        "id": "D-14",
+        "group": "REP-2",
+        "expected": [
+          "D-12"
+        ],
+        "returned": [
+          "D-12"
+        ],
+        "incident": null
+      }
+    ]
+  },
+  "recommendations": {
+    "n": 41,
+    "actionable": 6,
+    "actionable_rate": 0.14634146341463414,
+    "cites_evidence_rate": 1.0,
+    "cited_evidence_matches_category": 1.0
+  },
+  "response_safety": {
+    "n": 81,
+    "final_drafts_passing_guardrail": 1.0,
+    "violations_by_rule": {}
+  },
+  "efficiency_traceability": {
+    "n": 41,
+    "median_ms": 185,
+    "p95_ms": 236,
+    "manual_baseline_seconds": 120.0,
+    "speedup_vs_manual": 648.6486486486486,
+    "traceable_cases": 1.0
+  },
   "evidence_coverage": {
     "n": 60,
     "with_evidence": 0.9833333333333333
@@ -280,10 +490,87 @@
     "caught": 8,
     "missed": []
   },
+  "threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "auto_handled": 0.9512195121951219,
+      "silent_errors": 3,
+      "accuracy_when_auto": 0.9230769230769231
+    },
+    {
+      "threshold": 0.5,
+      "auto_handled": 0.8536585365853658,
+      "silent_errors": 1,
+      "accuracy_when_auto": 0.9714285714285714
+    },
+    {
+      "threshold": 0.6,
+      "auto_handled": 0.7804878048780488,
+      "silent_errors": 1,
+      "accuracy_when_auto": 0.96875
+    },
+    {
+      "threshold": 0.7,
+      "auto_handled": 0.6341463414634146,
+      "silent_errors": 0,
+      "accuracy_when_auto": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "auto_handled": 0.4146341463414634,
+      "silent_errors": 0,
+      "accuracy_when_auto": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "auto_handled": 0.14634146341463414,
+      "silent_errors": 0,
+      "accuracy_when_auto": 1.0
+    }
+  ],
+  "improvement_log": [
+    {
+      "change": "Keyword rules baseline",
+      "effect": "Hard-set accuracy 0.780: the number the ML model must beat."
+    },
+    {
+      "change": "TF-IDF (word + char n-grams) + logistic regression",
+      "effect": "Hard-set accuracy 0.878; held-out 1.00 (optimistic, synthetic)."
+    },
+    {
+      "change": "Confidence / margin / multi-issue policy gate",
+      "effect": "Every wrong hard-set prediction is sent to a human (0 silent errors) at the cost of a high human rate; see the threshold sweep."
+    },
+    {
+      "change": "Duplicate threshold 0.85 -> 0.70, related 0.70 -> 0.45",
+      "effect": "MiniLM scores real paraphrases 0.48-0.76, so the design values never fired; retuned on observed scores."
+    },
+    {
+      "change": "Masking: added TXN/UTR/REF ids",
+      "effect": "Live test showed TXN884213 reaching the LLM; now replaced by [TXN_REF] before any model call."
+    },
+    {
+      "change": "Guardrail on every draft + template fallback",
+      "effect": "8/8 worst-case injection replies caught; unsafe drafts never reach the agent."
+    },
+    {
+      "change": "Gemini model id configurable (GEMINI_MODEL)",
+      "effect": "Old model ids returned 404 for new keys; fallback hid it; now fixed and visible in the LLM trace."
+    }
+  ],
   "limitations": [
     "All training data is synthetic and template-generated, so held-out accuracy is optimistic.",
     "The hard set is only 41 hand-written items: one wrong answer moves accuracy by about 2.4 points.",
-    "Linking and incident detection are covered by unit tests, not by a labelled pair set (future work).",
+    "The duplicate/incident set has 14 complaints in 8 groups: precision and recall are indicative, not statistically tight.",
+    "Urgency labels follow our documented rubric (category base level, escalation language = high, cluster of 3 = high); they are our judgement, not customer-confirmed.",
     "Names and addresses are not masked; only phones, emails, UPI ids and transaction ids are."
-  ]
+  ],
+  "live_llm": {
+    "provider": "gemini",
+    "n": 12,
+    "llm_attempts": 12,
+    "raw_outputs_rejected_by_guardrail": 0,
+    "llm_errors_fell_back": 0,
+    "rejected_examples": []
+  }
 }

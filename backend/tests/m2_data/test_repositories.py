@@ -85,7 +85,7 @@ def test_triage_save_is_an_upsert_and_inbox_sorts_high_urgency_first(uow_factory
         uow.commit()
     with uow_factory() as uow:
         rows, total = uow.complaints.list_page(status=None, category=None, urgency=None, needs_human=None,
-                                               incident_id=None, page=1, page_size=100)
+                                               incident_id=None, page=1, page_size=100000)
         ids = [r[0].id for r in rows]
         assert total >= 2 and ids.index(high.id) < ids.index(low.id)
         only_high, _ = uow.complaints.list_page(status=None, category=None, urgency="high", needs_human=None,

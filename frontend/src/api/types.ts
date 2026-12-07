@@ -30,16 +30,25 @@ export interface ApiErrorBody {
   error: { code: string; message: string; details: { field?: string; issue: string }[] };
 }
 
+export interface TraceAttempt {
+  provider: string; system_prompt: string; user_prompt: string; output: string | null; error: string | null;
+  latency_ms: number; guardrail_passed: boolean | null; violations: { rule: string; match: string }[];
+}
+export interface AuditEvent { event_type: string; actor: string; payload: Record<string, unknown>; created_at: string }
+
 export interface CaseView {
   id: string; status: "triaged" | "needs_human" | "decided"; version: number; received_at: string; text_masked: string;
-  service: string; location: string | null; missing_fields: string[];
-  classification: { category: Category; confidence: number; urgency: Urgency; intent: string; urgency_reasons: string[] };
+  service: string; location: string | null; customer_ref: string | null; missing_fields: string[];
+  classification: { category: Category; confidence: number; margin: number; scores: Record<string, number>; top_terms: string[];
+    intent: string; urgency: Urgency; urgency_reasons: string[] };
   links: { complaint_id: string; link_type: string; similarity: number; reason: string }[];
   incident: { id: string; status: string; complaint_count: number } | null;
   evidence: { id: string; type: string; title: string; score: number; snippet: string }[];
   needs_human: boolean; fallback_reasons: string[];
   suggested_action: { code: string; text: string; evidence_ids: string[] };
   draft: { text: string; provider: string; guardrail_passed: boolean; violations: { rule: string; match: string }[] };
+  processing_ms: number; llm_trace: TraceAttempt[];
+  decision: { action: string; edited: boolean; edit_distance: number; triage_seconds: number; final_text: string | null; decided_at: string } | null;
 }
 
 export type DecisionAction = "approve" | "edit_approve" | "escalate" | "request_clarification" | "reject_draft";

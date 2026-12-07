@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", "export", "dist", "build", ".claude",
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", "export", "logs", "reports", "models", "dist", "build", ".claude",
              "claude-project", "study", "models", "reports_tmp"}
 
 

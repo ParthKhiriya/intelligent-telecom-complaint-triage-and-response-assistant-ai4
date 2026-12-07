@@ -49,3 +49,4 @@ export/
 /models/
 backend/models/
 export/
+backend/logs/

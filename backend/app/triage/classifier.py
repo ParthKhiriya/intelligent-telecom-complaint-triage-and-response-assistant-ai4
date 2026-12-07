@@ -18,6 +18,8 @@ _WORDS = re.compile(r"[a-z0-9]+")
 _NEGATIONS = {"no", "not", "stopped", "down", "nahi", "without"}
 _SERVICE_WORDS = {"internet", "data", "signal", "network", "4g", "5g"}
 _SIGNALS = ("urgent", "emergency", "work from home", "hospital", "business", "port out", "third time")
+# Language that means "a human must look at this now": legal threats, harassment, regulators. Jumps straight to HIGH.
+_ESCALATION = ("consumer court", "legal", "lawyer", "harassment", "police", "ombudsman", "trai complaint")
 _BASE_URGENCY = {Category.NETWORK: Urgency.MEDIUM, Category.RECHARGE: Urgency.MEDIUM, Category.ACTIVATION: Urgency.MEDIUM,
                  Category.BILLING: Urgency.LOW, Category.OTHER: Urgency.LOW}
 _LEVELS = [Urgency.LOW, Urgency.MEDIUM, Urgency.HIGH]
@@ -128,6 +130,10 @@ class CategoryClassifier:
         if hit:
             level = _LEVELS[min(_LEVELS.index(level) + 1, 2)]
             reasons.append(f"signal:{hit}")
+        escalation = next((s for s in _ESCALATION if s in lowered), None)
+        if escalation:
+            level = Urgency.HIGH
+            reasons.append(f"escalation:{escalation}")
         if related_count >= 3:  # NFR: a cluster of similar complaints is the strongest urgency signal we have
             level = Urgency.HIGH
             reasons.append("related_incident_count>=3")
