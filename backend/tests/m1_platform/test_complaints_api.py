@@ -115,3 +115,23 @@ def test_pipeline_runs_end_to_end_on_postgres():
 
 def test_health_reports_the_embedder_actually_in_use(client):
     assert client.get("/api/v1/health").json()["embedder"] == "tfidf"
+
+
+def test_unknown_route_uses_the_standard_error_shape(client):
+    r = client.get("/api/v1/does-not-exist")
+    assert r.status_code == 404 and r.json()["error"]["code"] == "NOT_FOUND"
+    assert client.delete("/api/v1/complaints").status_code == 405
+
+
+def test_database_outage_is_503_not_500(settings):
+    import psycopg
+    from app.main import create_app
+
+    class Broken:
+        def triage(self, dto):
+            raise psycopg.OperationalError("connection refused")
+    open_settings = settings.model_copy(update={"auth_enabled": False})
+    app = create_app(open_settings, services=type("S", (), {"triage": Broken(), "settings": open_settings})())
+    from fastapi.testclient import TestClient
+    r = TestClient(app, raise_server_exceptions=False).post("/api/v1/complaints", json={"text": "my internet is not working at all", "service": "broadband"})
+    assert r.status_code == 503 and r.json()["error"]["code"] == "DEPENDENCY_UNAVAILABLE"

@@ -44,3 +44,8 @@ target/
 backend/models/*
 !backend/models/.gitkeep
 export/
+
+# model caches and generated output
+/models/
+backend/models/
+export/

@@ -6,10 +6,13 @@ import logging
 import uuid
 from contextlib import asynccontextmanager
 
+import psycopg
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from psycopg_pool import PoolTimeout
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api import routes_auth, routes_complaints, routes_decisions, routes_health, routes_metrics
 from app.core.config import Settings, get_settings
@@ -69,6 +72,22 @@ def create_app(settings: Settings | None = None, services=None) -> FastAPI:
     async def handle_validation(_: Request, exc: RequestValidationError):
         details = [{"field": ".".join(str(p) for p in e["loc"] if p != "body"), "issue": e["msg"]} for e in exc.errors()]
         return _error(422, "VALIDATION_FAILED", "Request body is invalid.", details)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def handle_http(_: Request, exc: StarletteHTTPException):
+        # unknown route (404) or wrong method (405): same error shape as every other failure
+        code = {404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}.get(exc.status_code, "HTTP_ERROR")
+        return _error(exc.status_code, code, str(exc.detail))
+
+    @app.exception_handler(psycopg.OperationalError)
+    async def handle_db_down(_: Request, exc: Exception):
+        log.error("database unavailable: %s", type(exc).__name__)
+        return _error(503, "DEPENDENCY_UNAVAILABLE", "The database is temporarily unavailable. Please retry.")
+
+    @app.exception_handler(PoolTimeout)
+    async def handle_pool_timeout(_: Request, exc: Exception):
+        log.error("database pool exhausted or database down")
+        return _error(503, "DEPENDENCY_UNAVAILABLE", "The database is temporarily unavailable. Please retry.")
 
     @app.exception_handler(Exception)
     async def handle_unexpected(_: Request, exc: Exception):

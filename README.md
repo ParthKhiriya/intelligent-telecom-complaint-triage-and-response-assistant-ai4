@@ -6,8 +6,9 @@ possible network incidents, retrieves approved knowledge as evidence, recommends
 rule table, and drafts a reply that passes a safety guardrail. **A human agent always makes the final
 decision**; every step is audited and measured.
 
-> Status: Steps 0 to 2 complete: `POST /api/v1/complaints` runs the pipeline (masking, classification, evidence,
-> action, guarded draft) and `GET /complaints` lists cases. Duplicate/incident linking, login and decisions come in Steps 3 and 4; until then many tests show `SKIPPED (not implemented yet)`, which is intended.
+> Status: complete for the hackathon demo. Pipeline (masking, classifier, linking and incidents, evidence retrieval,
+> action rules, guarded LLM draft), agent decisions with optimistic locking, JWT login with roles, operational metrics,
+> an evaluation report, and a React console (inbox, new complaint, case detail, metrics).
 
 ## Architecture (modular monolith)
 
@@ -43,20 +44,25 @@ cd backend
 python -m pytest             # whole suite
 ```
 
-Start the API (health check only until Step 2 wires the pipeline) and the console:
+Start the API and the console:
 
 ```powershell
 cd backend
 .venv\Scripts\activate
 python -m scripts.generate_dataset      # 250 synthetic labelled complaints -> data/
 python -m app.ml.train_classifier       # trains and saves models/classifier.joblib
-uvicorn app.main:app --reload           # http://127.0.0.1:8000/api/v1/health
+python -m scripts.seed                  # demo users + knowledge base (needs STORAGE=postgres and DATABASE_URL, else skip)
+uvicorn app.main:app --reload           # http://127.0.0.1:8000/api/v1/health and /docs
 ```
+
+For the real LLM put `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...` (or `openrouter` and `OPENROUTER_API_KEY`) in the
+git-ignored `backend/.env`. Without a key the template provider is used, so the demo never depends on the internet.
+For a demo without login set `AUTH_ENABLED=false`. Evaluation report: `python -m app.evaluation.run` (writes `backend/reports/`).
 
 ```powershell
 cd frontend
 npm install
-npm run dev                             # http://localhost:5173 (sample data while VITE_USE_MOCK is not false)
+npm run dev                             # http://localhost:5173 ; set VITE_USE_MOCK=false in frontend/.env to use the real API
 ```
 
 Optional PostgreSQL (default is in-memory): create databases `triage` and `triage_test`, set `STORAGE=postgres`,
@@ -88,10 +94,10 @@ Tests marked `postgres` need a local PostgreSQL and are skipped otherwise.
 | `GET /complaints`, `GET /complaints/{id}` | Inbox (paged) and case detail |
 | `POST /complaints/{id}/decision` | Approve, edit-approve or reject the draft (409 on stale version) |
 | `GET /complaints/{id}/audit` | Audit trail |
-| `GET /incidents`, `GET /incidents/{id}` | Suspected incidents |
-| `GET /knowledge/search` | Search approved knowledge |
 | `GET /metrics/operational`, `/metrics/evaluation` | Operational and model metrics |
 | `GET /health` | Liveness |
+
+Not built (future scope): `GET /incidents`, `GET /incidents/{id}` and `GET /knowledge/search` are in the design (`API.md`) but not implemented; incidents are visible on each case.
 
 Errors always use `{ "error": { "code", "message", "details" } }`.
 
@@ -101,6 +107,17 @@ Errors always use `{ "error": { "code", "message", "details" } }`.
 - A suspected incident is never "confirmed" automatically; only a person can do that.
 - The reply never promises refunds, restoration times or account changes; the guardrail enforces this.
 - The LLM is optional: with no key or no internet the template provider produces the draft.
+
+## Results (from `backend/reports/eval_latest.md`)
+
+Category accuracy: 0.878 on a 41-item hand-written hard set (keyword baseline 0.780); every wrong answer was sent to a human
+(0 silent errors), the guardrail caught 8 of 8 worst-case injection replies. The held-out score on synthetic data (1.00) is
+optimistic and should not be quoted alone.
+
+## Known limitations
+
+Synthetic data; names and addresses are not masked; incident and duplicate linking tested by unit tests only;
+JWT cannot be revoked before expiry; the system is cautious (many hard cases go to a human).
 
 ## Future scope
 

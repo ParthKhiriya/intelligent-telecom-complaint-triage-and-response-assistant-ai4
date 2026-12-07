@@ -135,9 +135,13 @@ Errors: `404`; `409 CONFLICT` if already decided or the version is stale; `422`;
 `200`: `{ "events": [ { "event_type": "classified", "actor": "system", "payload": {...}, "created_at": "…" } ] }`, in chronological order. Errors: `404`, `401`.
 
 ## `GET /api/v1/incidents` and `GET /api/v1/incidents/{id}`
+
+> **Status: designed, not implemented in the hackathon build (future scope).** Incident data is shown on each case instead.
 List: filter by `status` and `service`, paginated as above. Detail: the incident plus member complaints (summary) plus linked bulletin. Errors: `404`, `422`, `401`.
 
 ## `GET /api/v1/knowledge/search?q=…&type=…&k=…`
+
+> **Status: designed, not implemented in the hackathon build (future scope).**
 Debug and demo endpoint to show retrieval in isolation. `q` 3–200 characters; `k` 1–10 (default 3). `200`: ranked items with scores. Errors: `422`, `401`.
 
 ## `GET /api/v1/metrics/operational` (supervisor)
