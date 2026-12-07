@@ -15,7 +15,7 @@ class GeminiProvider:
     The key travels in a header (x-goog-api-key), not in the URL, so it cannot leak into logs through the address."""
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str = "gemini-1.5-flash"):
+    def __init__(self, api_key: str, model: str = "gemini-3.5-flash-lite"):
         self.api_key, self.model = api_key, model
 
     def generate(self, request: DraftRequest, timeout: float) -> str:
@@ -23,7 +23,7 @@ class GeminiProvider:
             raise LLMError("GEMINI_API_KEY is not set")
         body = {"systemInstruction": {"parts": [{"text": request.system}]},
                 "contents": [{"role": "user", "parts": [{"text": request.user}]}],
-                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 300}}
+                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 600}}
         try:
             response = httpx.post(URL.format(model=self.model), json=body, timeout=timeout,
                                   headers={"x-goog-api-key": self.api_key})

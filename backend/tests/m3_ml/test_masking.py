@@ -41,3 +41,10 @@ def test_sample_normal_case_is_masked_as_expected(sample_complaints):
         assert token in result.text
     assert "98765" not in result.text and "8812" not in result.text
     assert "299" in result.text  # the amount stays
+
+
+def test_alphanumeric_transaction_ids_are_masked():
+    from app.triage.masking import PiiMasker
+    out = PiiMasker().mask("Transaction ID TXN884213 and ref UTR-AB12345 failed, order 299 plan")
+    assert "TXN884213" not in out.text and "AB12345" not in out.text and "[TXN_REF]" in out.text
+    assert "plan" in out.text  # ordinary words are untouched

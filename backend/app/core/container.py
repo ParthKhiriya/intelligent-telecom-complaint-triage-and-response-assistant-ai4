@@ -42,7 +42,7 @@ def build_llm_provider(settings: Settings) -> LLMProvider:
         return OpenRouterProvider(api_key=settings.openrouter_api_key, model=settings.llm_model)
     if settings.llm_provider == "gemini":
         from app.llm.gemini_provider import GeminiProvider
-        return GeminiProvider(api_key=settings.gemini_api_key)
+        return GeminiProvider(api_key=settings.gemini_api_key, model=settings.gemini_model)
     return TemplateProvider()
 
 

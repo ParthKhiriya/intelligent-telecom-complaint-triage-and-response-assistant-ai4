@@ -67,7 +67,8 @@ class Settings(BaseSettings):
 
     # ---- drafting (FR-06) ----
     llm_provider: Literal["template", "openrouter", "gemini"] = "template"
-    llm_model: str = "openai/gpt-4o-mini"
+    llm_model: str = "openai/gpt-4o-mini"  # OpenRouter model id
+    gemini_model: str = "gemini-3.5-flash-lite"  # Gemini model id (separate: the two vendors name models differently)
     llm_timeout_seconds: float = Field(default=8.0, gt=0)
     openrouter_api_key: str = ""
     gemini_api_key: str = ""

@@ -11,7 +11,7 @@ from app.domain.models import MaskResult
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _UPI = re.compile(r"(?<![\w.])[\w.-]{2,}@[A-Za-z]{2,}\b(?!\.\w)")
 _PHONE = re.compile(r"(?<![\d])(?:\+91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
-_TXN = re.compile(r"\b\d{4}[Xx*]{2,}\d{2,}\b|(?<![\d,.])\d{9,}(?![\d])")
+_TXN = re.compile(r"\b\d{4}[Xx*]{2,}\d{2,}\b|(?<![\d,.])\d{9,}(?![\d])|\b(?:TXN|UTR|REF|ORD|INV)[-_]?[A-Z0-9]{5,}\b", re.IGNORECASE)
 _RULES = (("EMAIL", _EMAIL), ("UPI", _UPI), ("PHONE", _PHONE), ("TXN_REF", _TXN))
 
 
